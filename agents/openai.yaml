@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft Shader Engineering"
+  short_description: "Build, debug, optimize, and release Minecraft Java shaders"
+  default_prompt: "Use $mc-shader-engineering to inspect the target Minecraft shaderpack, identify its render contracts, and make a validated, compatible change."

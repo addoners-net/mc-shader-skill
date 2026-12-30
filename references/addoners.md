@@ -1,0 +1,12 @@
+# Addoners pack-specific workflow
+
+Use these observations as a starting map, not a specification for every pack. Read the actual checkout and preserve existing pack identity. Nythra and other projects have different licenses and architecture. Keep resource files and notices; don't mix Nythra code into Skygleam or Seraphic without checking source provenance, license and user direction.
+
+## Nythra observed Dec 30 2026 (local repository inspection)
+- `shaders/*.vsh/.fsh` and dimension-specific `world0`, `world-1`, `world1` wrappers import shared programs under `shaders/common/`. A composite wrapper uses `#version 120` and includes `/common/composite_fragment.glsl`; Nether wrapper defines NETHER and NO_SHADOWS; do not copy that to Overworld.
+- `shaders/dimension.properties` maps world0 Overworld, world-1 Nether, world1 End. Inspect actual wrappers and unknown-dimension branch before applying atmosphere/shadow changes.
+- `shaders/lib/config.glsl`, `nythra_pipeline.glsl` resolve rendering modes. `RENDER_PIPELINE=1` LOW (forward); 2 HIGH balanced; 3 CINEMATIC; 0 is Auto/Balanced in the observed resolver. Actual code is authoritative. `profile.NYTHRA_LOW/HIGH/CINEMATIC` and legacy low/medium/high/extremeplus profiles are in properties. Maintain aliases and default options.
+- In the observed settings, Low disables shadow casting, AO, reflections and clouds; High enables balanced treatments; Cinematic adds expensive sampling/post options. Preserve tier intent while making corrections; test the actual branches, not only defaults.
+- Shared lighting, shadow, AO, sky, atmosphere, water and post logic reside under lib; check the actual modules' code rather than documentation alone. Update properties options/screens and locale names together if changing settings. Nythra source headers state LGPL v3; this skill does not redistribute pack code.
+
+Other product guidance (owner descriptions, not verified implementation): Skygleam focuses lower-end performance; Seraphic and Skylumine use distinct visuals and targets; preserve each pack’s existing feature priorities. For separate project repos, find the actual active working directory and read pack documentation before making changes. No automatic transfer of Nythra settings or release claims. When a user requests multi-project year-end releases, each pack separately needs its own target versions, tests, license, build archive and changelog.

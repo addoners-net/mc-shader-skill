@@ -1,0 +1,14 @@
+# Compatibility and release checks
+
+## Version discipline
+Pin exact game, loader, renderer backend and driver. Distinguish GLSL version from Minecraft version and loader support. Verify new features against current official loader docs and release notes; never assert that latest game release is supported because a prior version worked. Minecraft Java 26.4 production release defaults to Vulkan with fallback to OpenGL, so a GLSL shaderpack tested on OpenGL cannot be advertised as Vulkan-compatible without a matching loader/backend test. Use a deliberately lower common feature subset for multi-loader release, and explicitly document optional Iris-specific paths, fallbacks, and tested devices. Do not port to Bedrock RenderDragon unasked.
+
+## Before shipping an update
+- Preserve repo status and user edits; inspect license and provenance, including third-party GLSL/assets. Never copy an incompatible license into a public pack. Keep Credits, copyright and source attribution; use own or appropriately licensed assets.
+- Confirm target pack/version/name, changelog, README and compatibility statements match implementation. No invented performance or download counts.
+- Recheck exact shader entrypoints, path capitalization, transitive include targets and syntax, uniforms, draw targets, buffer clear/flip, property options and profiles, dimension wrappers, texture paths and language names. Run static pack inspection before and after changes; review any unresolved include candidates (conditional inactive cases may be benign).
+- Compile/link in matching runtime for affected versions, exercise all target profiles/dimensions and validate screenshots/regression matrix. Use [performance checks](performance-testing.md). Distinguish inspected, statically validated, offline compiled and runtime verified.
+- Create a new release archive only when asked: pack root must contain `shaders/` directly for Iris/OptiFine (not nested repository folder), or `pack.mcmeta` and `assets/` for core resource packs. Include required assets, options, license and credits where applicable; omit .git, local test files, irrelevant caches, secrets and source research folders. Inspect listing and compare size/hash. Preserve earlier builds.
+- For any public release/marketplace operation, obtain explicit authorization for platform, project, version, changelog, compatible game versions/loader tags and exact asset; never upload to an unofficial mirror. Do not claim publication until verified.
+
+Useful refs: [Iris docs](https://shaders.properties/current/reference/overview/), [Iris source/releases](https://github.com/IrisShaders/Iris/releases), [OptiFine official downloads](https://optifine.net/downloads), [Mojang releases](https://www.minecraft.net/en-us/updates). Recheck current version notes before update.
